@@ -40,3 +40,16 @@ Legacy implementations are polymorphic, extending the class _Legacy_. They have 
 		
 	}
 
+## Legacy Blesser Class
+Adding a legacy blesser isn't that difficult, you just need to make sure you remember all the steps, such as adding the item in ModItems, and adding entries in src/main/resources/* . If you're unsure on if you've done everything correctly, run the mod and try using the blesser item. Compare it to other blessers - does it perform the same way?
+
+## LegacyDataHolder
+Rather trivial, just follow the conventions set by the other legacies.
+
+## LegacyLoader
+Getting this right is crucial, as otherwise, players won't be able to get your legacy. You'll need to:
+* Increment the constant NUMBER_OF_LEGACIES (at the top of the file) by 1
+* Add your legacy in loadLegacyImplimentations() (yes I know that's a spelling mistake)
+* Add your legacy in saveLegacyImplimentations (yet again I misspelt - or misspelled in American English 😉 - _implimentations_)
+* Add your legacy in generateLegacyImplimentations (yeah, I should really get around to fixing that someday...) under both occurrences
+* Added your legacy in checkIfLegacyAlreadyAssigned
