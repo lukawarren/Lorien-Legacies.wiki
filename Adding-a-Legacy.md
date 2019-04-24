@@ -35,7 +35,8 @@ Legacy implementations are polymorphic, extending the class _Legacy_. They have 
 		@Override
 		public void computeLegacyTick(EntityPlayer player)
 		{
-			player.addPotionEffect(new PotionEffect(Potion.getPotionFromResourceLocation("speed"), 1, 35, true, false)); // This line adds the speed effect to the player
+			if (toggled) // I want this legacy to be toggleable, so I've added this if statement. If it didn't need to be toggleable, I wouldn't need this
+				player.addPotionEffect(new PotionEffect(Potion.getPotionFromResourceLocation("speed"), 1, 35, true, false)); // This line adds the speed effect to the player
 		}
 		
 	}
@@ -53,3 +54,34 @@ Getting this right is crucial, as otherwise, players won't be able to get your l
 * Add your legacy in saveLegacyImplimentations (yet again I misspelt - or misspelled in American English 😉 - _implimentations_)
 * Add your legacy in generateLegacyImplimentations (yeah, I should really get around to fixing that someday...) under both occurrences
 * Added your legacy in checkIfLegacyAlreadyAssigned
+
+## LegacyManager
+At the top of the file, add a new instance of the legacy, and a boolean for if it's enabled. Here's some examples:
+
+	public LumenLegacy lumenLegacy;
+	public boolean lumenLegacyEnabled;
+	
+	public NoxenLegacy noxenLegacy;
+	public boolean noxenLegacyEnabled;
+	
+	public SubmariLegacy submariLegacy;
+	public boolean submariLegacyEnabled;
+
+In the constructor, you'll also need to call the legacy implementation's constructor, like this:
+
+	lumenLegacy = new LumenLegacy();
+	noxenLegacy = new NoxenLegacy();
+	submariLegacy = new SubmariLegacy();
+
+Next, in onPlayerTick() add your legacy to the list, like this:
+
+	if (lumenLegacyEnabled)
+		lumenLegacy.computeLegacyTick(event.player);
+			
+	if (noxenLegacyEnabled)
+		noxenLegacy.computeLegacyTick(event.player);
+			
+	if (submariLegacyEnabled)
+		submariLegacy.computeLegacyTick(event.player);
+
+If you want your legacy to be toggleable, add an entry under onKeyPress(). Look at the code if you're not sure how to do that (ignore Lumen). 
