@@ -84,4 +84,7 @@ Next, in onPlayerTick() add your legacy to the list, like this:
 	if (submariLegacyEnabled)
 		submariLegacy.computeLegacyTick(event.player);
 
-If you want your legacy to be toggleable, add an entry under onKeyPress(). Look at the code if you're not sure how to do that (ignore Lumen). 
+If you want your legacy to be toggleable, add an entry under onKeyPress(). Look at the code if you're not sure how to do that (ignore Lumen).
+
+## Using key bindings with the class KeyBindings
+Just look at the class, and copy what's already there. Make sure to add the key binding to en_us.lang and other language files (if they exist) under src/main/resources/assets/lorienlegacies/lang
